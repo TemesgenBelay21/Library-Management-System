@@ -53,12 +53,12 @@ final class Environment
 
         if ($length > 1 && ($quote === '"' || $quote === "'") && $value[$length - 1] === $quote) {
             $value = substr($value, 1, -1);
-        } else {
-            $comment = strpos($value, ' #');
+        }
 
-            if ($comment !== false) {
-                $value = rtrim(substr($value, 0, $comment));
-            }
+        $comment = strpos($value, ' #');
+
+        if ($comment !== false) {
+            $value = rtrim(substr($value, 0, $comment));
         }
 
         return $value;
