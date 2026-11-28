@@ -176,6 +176,7 @@
                 const reveal = field.type === 'password';
                 field.type = reveal ? 'text' : 'password';
                 passwordTrigger.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+                passwordTrigger.setAttribute('aria-pressed', reveal ? 'true' : 'false');
                 passwordTrigger.textContent = reveal ? 'Hide' : 'Show';
             }
         }

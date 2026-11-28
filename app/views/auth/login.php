@@ -94,7 +94,7 @@ $flashMessages = isset($flashMessages) && is_array($flashMessages) ? $flashMessa
                     <label class="form-label" for="password">Password</label>
                     <div class="password-field">
                         <input class="form-control" id="password" name="password" type="password" autocomplete="<?= $isRegister ? 'new-password' : 'current-password' ?>" maxlength="72" required>
-                        <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+                        <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">Show</button>
                     </div>
                     <?php if ($isRegister): ?>
                         <span class="form-hint">Use 8–72 characters with upper, lower, and numeric characters.</span>
@@ -105,7 +105,7 @@ $flashMessages = isset($flashMessages) && is_array($flashMessages) ? $flashMessa
                         <label class="form-label" for="password_confirmation">Confirm password</label>
                         <div class="password-field">
                             <input class="form-control" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" maxlength="72" required>
-                            <button class="password-toggle" type="button" data-password-toggle="password_confirmation" aria-label="Show password">Show</button>
+                            <button class="password-toggle" type="button" data-password-toggle="password_confirmation" aria-label="Show password" aria-pressed="false">Show</button>
                         </div>
                     </div>
                 <?php endif; ?>
