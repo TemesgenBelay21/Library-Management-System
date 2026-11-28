@@ -20,6 +20,14 @@ final class BookCoverStorage
             return null;
         }
 
+        if (in_array($error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+            throw new RuntimeException('The cover image is larger than the upload limit.');
+        }
+
+        if ($error === UPLOAD_ERR_PARTIAL) {
+            throw new RuntimeException('The cover upload was only partially received.');
+        }
+
         if ($error !== UPLOAD_ERR_OK) {
             throw new RuntimeException('The cover upload did not complete successfully.');
         }
