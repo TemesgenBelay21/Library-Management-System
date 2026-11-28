@@ -43,7 +43,8 @@ declare(strict_types=1);
                             <?= htmlspecialchars(date(DISPLAY_DATE_FORMAT, strtotime((string) $loan['issued_at'])), ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td>
-                            <?= htmlspecialchars(date(DISPLAY_DATE_FORMAT, strtotime((string) $loan['due_at'])), ENT_QUOTES, 'UTF-8') ?>
+                            <?php $dueTimestamp = strtotime((string) $loan['due_at']); ?>
+                            <?= $dueTimestamp === false ? '—' : htmlspecialchars(date(DISPLAY_DATE_FORMAT, $dueTimestamp), ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td><span
                                 class="status-badge status-<?= htmlspecialchars((string) $loan['status'], ENT_QUOTES, 'UTF-8') ?>">

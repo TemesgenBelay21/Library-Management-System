@@ -44,7 +44,8 @@ declare(strict_types=1);
                             <?= htmlspecialchars((string) $transaction['member_name'], ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td>
-                            <?= htmlspecialchars(date(DISPLAY_DATE_FORMAT, strtotime((string) $transaction['due_at'])), ENT_QUOTES, 'UTF-8') ?>
+                            <?php $dueTimestamp = strtotime((string) $transaction['due_at']); ?>
+                            <?= $dueTimestamp === false ? '—' : htmlspecialchars(date(DISPLAY_DATE_FORMAT, $dueTimestamp), ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td><span class="status-badge status-overdue">
                                 <?= (int) $transaction['days_overdue'] ?> days

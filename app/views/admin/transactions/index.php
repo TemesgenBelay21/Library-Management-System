@@ -140,7 +140,8 @@ $transactionUrl = function (array $overrides = []) use ($query, $status, $sort, 
                                 <?= htmlspecialchars(ucfirst((string) $item['status']), ENT_QUOTES, 'UTF-8') ?>
                             </span></td>
                         <td>
-                            <?= htmlspecialchars(date(DISPLAY_DATE_FORMAT, strtotime((string) $item['due_at'])), ENT_QUOTES, 'UTF-8') ?>
+                            <?php $dueTimestamp = strtotime((string) $item['due_at']); ?>
+                            <?= $dueTimestamp === false ? '—' : htmlspecialchars(date(DISPLAY_DATE_FORMAT, $dueTimestamp), ENT_QUOTES, 'UTF-8') ?>
                         </td>
                         <td>$
                             <?= number_format((float) $item['fine_amount'], 2) ?>
