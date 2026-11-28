@@ -210,11 +210,17 @@ abstract class Controller
             return;
         }
 
-        if ($lastActivity > 0 && time() - $lastActivity > SESSION_IDLE_TIMEOUT) {
+        $idleSeconds = $lastActivity > 0 ? time() - $lastActivity : 0;
+
+        if ($lastActivity > 0 && $idleSeconds > SESSION_IDLE_TIMEOUT) {
             $this->clearAuthentication();
             $this->flash('warning', 'Your session expired. Please sign in again.');
 
             return;
+        }
+
+        if ($idleSeconds > 300) {
+            session_regenerate_id(true);
         }
 
         $userModel = new User();
