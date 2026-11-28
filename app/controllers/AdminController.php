@@ -85,7 +85,7 @@ final class AdminController extends Controller
             'category' => $this->catalogTextQuery('category'),
             'status' => $this->catalogTextQuery('status'),
             'availability' => $this->catalogTextQuery('availability'),
-            'sort' => $this->catalogTextQuery('sort', 'title'),
+            'sort' => $this->catalogTextQuery('sort', 'newest'),
             'page' => max(1, (int) $this->catalogTextQuery('page', '1')),
         ], $perPage);
         $available = 0;
