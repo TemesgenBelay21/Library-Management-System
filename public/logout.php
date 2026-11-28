@@ -13,7 +13,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     exit;
 }
 
-$secure = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+$secure = requestIsSecure();
 session_name(SESSION_NAME);
 session_set_cookie_params([
     'lifetime' => 0,

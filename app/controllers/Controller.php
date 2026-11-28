@@ -185,7 +185,7 @@ abstract class Controller
             return;
         }
 
-        $secure = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        $secure = requestIsSecure();
         session_name(SESSION_NAME);
         session_set_cookie_params([
             'lifetime' => 0,

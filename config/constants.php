@@ -46,3 +46,20 @@ if (!function_exists('asset')) {
         return url('assets/' . ltrim($path, '/'));
     }
 }
+
+if (!function_exists('requestIsSecure')) {
+    function requestIsSecure(): bool
+    {
+        if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+            return true;
+        }
+
+        $forwardedProto = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
+
+        if ($forwardedProto !== '') {
+            return trim(explode(',', $forwardedProto)[0]) === 'https';
+        }
+
+        return strpos(strtolower((string) ($_SERVER['HTTP_FORWARDED'] ?? '')), 'proto=https') !== false;
+    }
+}
