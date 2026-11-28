@@ -64,6 +64,7 @@ abstract class Controller
 
         http_response_code($status);
         header('Content-Type: application/json; charset=UTF-8');
+        header('Cache-Control: no-store');
 
         return $encoded;
     }
