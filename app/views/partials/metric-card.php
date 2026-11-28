@@ -26,6 +26,6 @@ $iconPaths = [
     <strong class="metric-value" data-metric-display><?= htmlspecialchars($display, ENT_QUOTES, 'UTF-8') ?></strong>
     <div class="metric-footer">
         <span><?= htmlspecialchars((string) $metric['detail'], ENT_QUOTES, 'UTF-8') ?></span>
-        <span class="metric-visual" data-metric-visual data-progress="<?= $progress === null ? '' : $progress ?>" aria-label="<?= $progress === null ? 'Live metric visualization' : $progress . ' percent' ?>"></span>
+        <span class="metric-visual" data-metric-visual data-progress="<?= $progress === null ? '' : $progress ?>" aria-hidden="true"></span>
     </div>
 </article>
