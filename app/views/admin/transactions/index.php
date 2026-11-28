@@ -147,7 +147,7 @@ $transactionUrl = function (array $overrides = []) use ($query, $status, $sort, 
                             <?= number_format((float) $item['fine_amount'], 2) ?>
                         </td>
                         <td><a class="table-action" href="<?= url('admin/transactions/' . (int) $item['id']) ?>"
-                                aria-label="View transaction">→</a></td>
+                                aria-label="View transaction <?= (int) $item['id'] ?>">→</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

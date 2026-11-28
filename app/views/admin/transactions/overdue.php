@@ -54,7 +54,7 @@ declare(strict_types=1);
                             <?= number_format((float) $transaction['fine_amount'], 2) ?>
                         </td>
                         <td><a class="table-action" href="<?= url('admin/transactions/' . (int) $transaction['id']) ?>"
-                                aria-label="Review overdue transaction">→</a></td>
+                                aria-label="Review overdue transaction <?= (int) $transaction['id'] ?>">→</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
