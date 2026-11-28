@@ -75,9 +75,10 @@ final class User extends Model
         $searchSql = '';
 
         if ($query !== '') {
-            $searchSql = ' AND (name LIKE :name_search OR email LIKE :email_search)';
-            $parameters['name_search'] = '%' . $query . '%';
-            $parameters['email_search'] = '%' . $query . '%';
+            $escapedQuery = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $query);
+            $searchSql = " AND (name LIKE :name_search ESCAPE '\\\\' OR email LIKE :email_search ESCAPE '\\\\')";
+            $parameters['name_search'] = '%' . $escapedQuery . '%';
+            $parameters['email_search'] = '%' . $escapedQuery . '%';
         }
 
         return $this->fetchAll(

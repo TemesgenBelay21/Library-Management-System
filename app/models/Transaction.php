@@ -468,13 +468,14 @@ final class Transaction extends Model
         $parameters = [];
 
         if ($query !== '') {
-            $parameters['title_search'] = '%' . $query . '%';
-            $parameters['author_search'] = '%' . $query . '%';
+            $escapedQuery = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $query);
+            $parameters['title_search'] = '%' . $escapedQuery . '%';
+            $parameters['author_search'] = '%' . $escapedQuery . '%';
         }
 
         $searchSql = $query === ''
             ? ''
-            : ' AND (books.title LIKE :title_search OR books.author LIKE :author_search)';
+            : " AND (books.title LIKE :title_search ESCAPE '\\\\' OR books.author LIKE :author_search ESCAPE '\\\\')";
 
         return $this->fetchAll(
             'SELECT books.id, books.title, books.author, books.category, books.available_copies, books.total_copies
