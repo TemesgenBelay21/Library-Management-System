@@ -114,16 +114,24 @@
         element.append(indicator, content, close);
         toastRegion.appendChild(element);
 
+        let closeTimer = 0;
+
         const dismiss = () => {
+            window.clearTimeout(closeTimer);
             element.classList.remove('is-visible');
             window.setTimeout(() => element.remove(), 220);
         };
 
+        const scheduleDismiss = () => {
+            window.clearTimeout(closeTimer);
+            closeTimer = window.setTimeout(dismiss, Math.max(1500, Number(duration) || 4500));
+        };
+
         close.addEventListener('click', dismiss);
         element.addEventListener('mouseenter', () => window.clearTimeout(closeTimer));
-        element.addEventListener('mouseleave', () => window.clearTimeout(closeTimer));
+        element.addEventListener('mouseleave', scheduleDismiss);
 
-        let closeTimer = window.setTimeout(dismiss, Math.max(1500, Number(duration) || 4500));
+        scheduleDismiss();
         window.requestAnimationFrame(() => element.classList.add('is-visible'));
     };
 
