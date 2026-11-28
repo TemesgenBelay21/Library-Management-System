@@ -111,7 +111,7 @@ $metrics = [
                         <img class="loan-thumb" src="<?= url('catalog/' . (int) $loan['book_id'] . '/cover') ?>" alt="" width="46" height="69" loading="lazy">
                     <?php else : ?>
                         <span class="loan-thumb loan-thumb-placeholder" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         </span>
                     <?php endif; ?>
                     <div class="overdue-book">
@@ -169,7 +169,7 @@ $metrics = [
                         <img class="loan-thumb" src="<?= url('catalog/' . (int) $loan['book_id'] . '/cover') ?>" alt="" width="46" height="69" loading="lazy">
                     <?php else : ?>
                         <span class="loan-thumb loan-thumb-placeholder" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         </span>
                     <?php endif; ?>
                     <div class="loan-meta">
