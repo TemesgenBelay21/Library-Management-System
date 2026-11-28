@@ -122,7 +122,7 @@ final class Router
         $scriptDirectory = str_replace('\\', '/', dirname($scriptName));
         $scriptDirectory = rtrim($scriptDirectory, '/');
 
-        if ($scriptDirectory !== '' && $scriptDirectory !== '.' && strpos($requestUri, $scriptDirectory) === 0) {
+        if ($scriptDirectory !== '' && $scriptDirectory !== '.' && ($requestUri === $scriptDirectory || strpos($requestUri, $scriptDirectory . '/') === 0)) {
             $requestUri = substr($requestUri, strlen($scriptDirectory));
         }
 
