@@ -56,7 +56,7 @@ $overdueCount = isset($overdueCount) ? (int) $overdueCount : 0;
                 Catalog
             </a>
             <span class="nav-section-label">Circulation</span>
-            <a class="nav-link <?= $isCurrent('admin/transactions') || ($isCurrent('admin/transactions', true) && !$isCurrent('admin/transactions/overdue', true)) ? 'is-active' : '' ?>" href="<?= url('admin/transactions') ?>" <?= $isCurrent('admin/transactions', true) ? 'aria-current="page"' : '' ?>>
+            <a class="nav-link <?= $isCurrent('admin/transactions') || ($isCurrent('admin/transactions', true) && !$isCurrent('admin/transactions/overdue', true)) ? 'is-active' : '' ?>" href="<?= url('admin/transactions') ?>" <?= $isCurrent('admin/transactions') || ($isCurrent('admin/transactions', true) && !$isCurrent('admin/transactions/overdue', true)) ? 'aria-current="page"' : '' ?>>
                 <span class="nav-icon"><?= $icon('transactions') ?></span>
                 Transactions
             </a>
