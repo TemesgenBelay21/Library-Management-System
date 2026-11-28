@@ -63,7 +63,7 @@ if (is_file($envPath)) {
     fail('.env is missing. Copy .env.example to .env and fill in the values.');
 }
 
-foreach (['APP_URL', 'DB_NAME', 'DB_USERNAME'] as $key) {
+foreach (['APP_URL', 'APP_ENV', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USERNAME'] as $key) {
     $value = getenv($key);
     if (is_string($value) && trim($value) !== '') {
         ok($key . ' is configured.');
