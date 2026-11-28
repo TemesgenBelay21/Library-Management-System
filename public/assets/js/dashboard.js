@@ -11,6 +11,11 @@
     const formatter = new Intl.NumberFormat();
     const visualProfile = [0.38, 0.64, 0.48, 0.82, 0.58, 1, 0.72];
     const values = cards.map((card) => Math.max(0, Number.parseInt(card.dataset.metricValue || '0', 10) || 0));
+    const currencyCards = cards.map((card) => {
+        const display = card.querySelector('[data-metric-display]');
+
+        return display !== null && /[$€£¥]/.test(display.textContent || '');
+    });
     const maximum = Math.max.apply(Math, values.concat([1]));
     const visualArrays = cards.map((card, index) => {
         const valueRatio = values[index] / maximum;
@@ -30,7 +35,11 @@
         });
     };
 
-    const animateCounter = (element, target) => {
+    const animateCounter = (element, target, skipCounter) => {
+        if (skipCounter) {
+            return;
+        }
+
         if (reduceMotion) {
             element.textContent = formatter.format(target);
             return;
@@ -63,7 +72,7 @@
         const display = card.querySelector('[data-metric-display]');
         const visual = card.querySelector('[data-metric-visual]');
         renderVisualArray(visual, visualArrays[index], card.dataset.metricKey || 'Metric');
-        animateCounter(display, target);
+        animateCounter(display, target, currencyCards[index]);
         window.setTimeout(() => card.classList.add('is-ready'), reduceMotion ? 0 : 70 + index * 45);
     };
 
