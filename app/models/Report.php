@@ -45,6 +45,7 @@ final class Report extends Model
              FROM transactions
              INNER JOIN books ON books.id = transactions.book_id
              INNER JOIN users ON users.id = transactions.user_id
+             WHERE books.deleted_at IS NULL
              ORDER BY transactions.created_at DESC, transactions.id DESC
              LIMIT ' . $limit
         );
@@ -68,8 +69,9 @@ final class Report extends Model
              FROM transactions
              INNER JOIN books ON books.id = transactions.book_id
              INNER JOIN users ON users.id = transactions.user_id
-             WHERE transactions.status = \'overdue\'
-                OR (transactions.status = \'issued\' AND transactions.due_at < NOW())
+             WHERE books.deleted_at IS NULL
+               AND (transactions.status = \'overdue\'
+                    OR (transactions.status = \'issued\' AND transactions.due_at < NOW()))
              ORDER BY transactions.due_at ASC, transactions.id ASC
              LIMIT ' . $limit
         );
