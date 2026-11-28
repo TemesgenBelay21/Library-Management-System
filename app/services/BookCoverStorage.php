@@ -101,7 +101,7 @@ final class BookCoverStorage
         header('Content-Type: ' . $mimeType);
         header('Content-Length: ' . (string) filesize($path));
         header('Content-Disposition: inline; filename="book-cover.' . $allowed . '"');
-        header('Cache-Control: private, max-age=86400');
+        header('Cache-Control: private, max-age=300');
         header('X-Content-Type-Options: nosniff');
         readfile($path);
     }
