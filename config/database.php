@@ -69,7 +69,7 @@ final class Database
             );
         }
 
-        return $value;
+        return trim($value);
     }
 
     private function __construct()
