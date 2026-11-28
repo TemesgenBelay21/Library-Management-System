@@ -102,6 +102,10 @@
             }
 
             announce(context, 'Live lookup is temporarily unavailable');
+        } finally {
+            if (sequence === context.sequence) {
+                context.input.setAttribute('aria-busy', 'false');
+            }
         }
     };
 
