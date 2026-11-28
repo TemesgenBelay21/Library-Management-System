@@ -185,7 +185,7 @@ try {
     if ((int) $indexStatement->fetchColumn() > 0) {
         ok('Unique index transactions_active_loan_unique exists.');
     } else {
-        warn('Unique index transactions_active_loan_unique is missing; duplicate active loans are not blocked.');
+        fail('Unique index transactions_active_loan_unique is missing; duplicate active loans are not blocked.');
     }
 } catch (Throwable $exception) {
     fail('Database check failed: ' . $exception->getMessage());
