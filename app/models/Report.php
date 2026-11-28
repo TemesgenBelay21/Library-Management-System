@@ -69,7 +69,7 @@ final class Report extends Model
              INNER JOIN books ON books.id = transactions.book_id
              INNER JOIN users ON users.id = transactions.user_id
              WHERE transactions.status = \'overdue\'
-                OR (transactions.status = \'issued\' AND transactions.due_at < CURRENT_DATE)
+                OR (transactions.status = \'issued\' AND transactions.due_at < NOW())
              ORDER BY transactions.due_at ASC, transactions.id ASC
              LIMIT ' . $limit
         );
