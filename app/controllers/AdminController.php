@@ -577,7 +577,7 @@ final class AdminController extends Controller
             'description' => $this->bookPost('description'),
             'total_copies' => $copies === false ? 0 : (int) $copies,
             'shelf_location' => $this->bookPost('shelf_location'),
-            'published_year' => $year === false ? 0 : $year,
+            'published_year' => $year === false ? null : $year,
         ];
     }
 
